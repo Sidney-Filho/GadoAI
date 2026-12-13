@@ -80,7 +80,7 @@ Create `backend/.env`:
 
 ```env
 # Connection used by the SQL agent — use the read-only role
-SUPABASE_DB_URI=postgresql://opsai_readonly:<password>@<host>:5432/postgres
+SUPABASE_DB_URI=postgresql+psycopg://opsai_readonly:<password>@<host>:5432/postgres
 GROQ_API_KEY=<your Groq API key>
 
 # Used only by the seed script

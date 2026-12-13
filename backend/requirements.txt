@@ -2,25 +2,21 @@
 fastapi
 uvicorn[standard]
 
-# Supabase stack (versões compatíveis)
+# Supabase stack
 supabase
-postgrest
-realtime
-storage3
-gotrue
 
 # Env
-dotenv
+python-dotenv
 
 # Database
-psycopg2-binary
+psycopg[binary]
 sqlalchemy
 
 # Data
 pandas
 pydantic
 
-# LangChain (versões compatíveis entre si)
+# LangChain
 langchain
 langchain-community
 langchain-groq

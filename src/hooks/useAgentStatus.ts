@@ -11,10 +11,10 @@ const DEFAULT_INTERVAL_MS = 30_000;
 
 /**
  * Asks the backend's /health endpoint whether the agent is ready,
- * and checks again every intervalMs milliseconds (30s by default). 
+ * and checks again every intervalMs milliseconds (30s by default), minimum 5s.
  * Returns "checking" while the first request is in flight.
  */
-export function useAgentStatus(intervalMs = 30_000): AgentStatus {
+export function useAgentStatus(intervalMs = DEFAULT_INTERVAL_MS): AgentStatus {
   const [status, setStatus] = useState<AgentStatus>("checking");
 
   useEffect(() => {

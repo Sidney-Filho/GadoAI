@@ -1,27 +1,22 @@
 # Server
-fastapi
-uvicorn[standard]
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
 
-# Supabase stack (versões compatíveis)
-supabase
-postgrest
-realtime
-storage3
-gotrue
+# Supabase stack
+supabase==2.34.1
 
 # Env
-dotenv
+python-dotenv==1.2.4
 
 # Database
-psycopg2-binary
-sqlalchemy
+psycopg[binary]==3.3.10
+sqlalchemy==2.1.10
 
-# Data
-pandas
-pydantic
+# Data validation
+pydantic==2.14.4
 
-# LangChain (versões compatíveis entre si)
-langchain
-langchain-community
-langchain-groq
-langchain-core
+# LangChain
+langchain==1.6.0
+langchain-community==0.4.2
+langchain-groq==1.2.1
+langchain-core==1.9.4

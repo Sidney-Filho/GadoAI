@@ -1,4 +1,6 @@
+import logging
 import os
+import uuid
 from typing import Optional, Any
 from contextlib import asynccontextmanager
 
@@ -11,6 +13,16 @@ from dotenv import load_dotenv
 from app.orchestrator import AIOrchestrator 
 
 load_dotenv()
+
+logger = logging.getLogger("opsai")
+
+# Browser origins allowed to call the API, comma-separated in ALLOWED_ORIGINS.
+# Defaults to the local Next.js dev server.
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+    if origin.strip()
+]
 
 # Global singleton for the agent
 agent: Optional[AIOrchestrator] = None
@@ -41,10 +53,11 @@ app = FastAPI(
 # --- Middleware CORS ---
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    # The frontend sends no cookies or auth headers, so credentials stay off.
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 # --- Schemas ---
@@ -83,12 +96,16 @@ async def chat(request: ChatRequest):
             success=True
         )
 
-    except Exception as e:
-        print(f"❌ Error processing message: {e}")
+    except Exception:
+        # The exception can hold database or LLM details (hosts, SQL, keys in
+        # URLs), so it is only logged here. The client gets a reference id that
+        # matches the log line, to find the full traceback.
+        error_id = uuid.uuid4().hex[:8]
+        logger.exception("Error processing message [ref %s]", error_id)
         return ChatResponse(
             response="Sorry, something went wrong while processing your question.",
             success=False,
-            error=str(e)
+            error=f"Internal error (ref {error_id})"
         )
 
 if __name__ == "__main__":

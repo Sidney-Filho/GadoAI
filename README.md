@@ -35,7 +35,7 @@ FastAPI ──► AIOrchestrator
 3. The **SQL Agent** inspects the database schema, generates a SQL query, runs it and returns the result (bounded to 5 reasoning steps / 20 s).
 4. The Chat Agent turns the raw result into a clear answer, using Markdown tables when useful.
 
-Both agents run on `qwen/qwen3-32b` via Groq, with low temperature (0 for SQL generation) for consistent, data-grounded answers. Model reasoning tags are stripped before the response is returned.
+Both agents run on `openai/gpt-oss-120b` via Groq, with low temperature (0 for SQL generation) for consistent, data-grounded answers. Model reasoning tags are stripped before the response is returned.
 
 ## Data model
 
@@ -82,6 +82,10 @@ Create `backend/.env`:
 # Connection used by the SQL agent — use the read-only role
 SUPABASE_DB_URI=postgresql+psycopg://opsai_readonly:<password>@<host>:5432/postgres
 GROQ_API_KEY=<your Groq API key>
+
+# Browser origins allowed to call the API (comma-separated).
+# Defaults to http://localhost:3000; add your deployed frontend's URL.
+ALLOWED_ORIGINS=http://localhost:3000
 
 # Used only by the seed script
 SUPABASE_URL=<your Supabase project URL>
